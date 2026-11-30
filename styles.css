@@ -1,0 +1,426 @@
+/* ==========================================================
+   ÉLÉGANCE FASHION : feuille de style principale
+   Style : bleu marine profond + or, titres en serif
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Poppins:wght@400;500;600&display=swap');
+
+/* ---------- 1. Variables ---------- */
+:root {
+    --marine-900: #010f33;
+    --marine-800: #021a4d;
+    --marine-700: #04256b;
+    --marine-600: #0a3a8c;
+    --bleu-vif:   #1456c8;
+    --or-clair:   #fff1bf;
+    --or:         #f2b63c;
+    --or-fonce:   #b8791c;
+    --texte:      #ffffff;
+    --texte-doux: #c9d6f2;
+    --trait:      rgba(255, 255, 255, .12);
+    --degrade-or: linear-gradient(135deg, #ffd978 0%, #f2b63c 45%, #c8901f 100%);
+    --police-titre: 'Playfair Display', Georgia, serif;
+    --police-texte: 'Poppins', system-ui, sans-serif;
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--texte);
+    background: radial-gradient(ellipse at 30% 15%, var(--marine-600) 0%, var(--marine-700) 35%, var(--marine-800) 70%, var(--marine-900) 100%);
+    min-height: 100vh;
+}
+
+/* Courbes dorées décoratives, fixes derrière tout le contenu */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201280%20700'%20preserveAspectRatio='xMidYMid%20slice'%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id='g'%20x1='0'%20y1='0'%20x2='1'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%23fff1bf'/%3E%3Cstop%20offset='.5'%20stop-color='%23f2b63c'/%3E%3Cstop%20offset='1'%20stop-color='%23a8721a'/%3E%3C/linearGradient%3E%0A%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%231456c8'%20stop-opacity='.55'/%3E%3Cstop%20offset='1'%20stop-color='%23021a4d'%20stop-opacity='0'/%3E%3C/linearGradient%3E%0A%3C/defs%3E%0A%3Cpath%20d='M610%2088%20C820%20230%201120%20250%201280%20440%20L1280%200%20L610%200%20Z'%20fill='url%28%23b%29'/%3E%0A%3Cpath%20d='M610%2088%20C820%20230%201120%20250%201280%20440'%20fill='none'%20stroke='url%28%23g%29'%20stroke-width='3'/%3E%0A%3Cpath%20d='M0%20500%20C70%20600%20150%20655%20235%20693'%20fill='none'%20stroke='url%28%23g%29'%20stroke-width='9'/%3E%0A%3Cpath%20d='M0%20525%20C60%20610%20130%20665%20205%20693'%20fill='none'%20stroke='url%28%23g%29'%20stroke-width='2'%20opacity='.8'/%3E%0A%3Cpath%20d='M800%20700%20C1000%20640%201150%20590%201280%20565%20L1280%20700%20Z'%20fill='%231456c8'%20fill-opacity='.35'/%3E%0A%3Cpath%20d='M800%20700%20C1000%20640%201150%20590%201280%20565'%20fill='none'%20stroke='url%28%23g%29'%20stroke-width='12'/%3E%0A%3C/svg%3E") center / cover no-repeat;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--or); text-decoration: none; transition: color .2s; }
+a:hover { color: var(--or-clair); }
+
+h1, h2, h3, h4 {
+    font-family: var(--police-titre);
+    color: var(--texte);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+p { color: var(--texte-doux); }
+
+:focus-visible {
+    outline: 2px solid var(--or);
+    outline-offset: 3px;
+}
+
+/* ---------- 3. Navigation ---------- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(2, 20, 64, .92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(20, 86, 200, .55);
+}
+
+.navbar { padding: .6rem 0; }
+
+.navbar > .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .5rem 2rem;
+}
+
+.logo { height: 58px; width: auto; }
+
+.navigation { margin-left: auto; }
+
+.navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: .25rem 2rem;
+    align-items: center;
+}
+
+.navbar-dark .navbar-nav .nav-link,
+.nav-link {
+    color: var(--texte);
+    font-weight: 500;
+    font-size: .95rem;
+    padding: .5rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.nav-link:hover {
+    color: var(--or);
+}
+
+.navbar-dark .navbar-nav .nav-link.active,
+.nav-link.active {
+    color: var(--or);
+    border-bottom-color: var(--or);
+}
+
+/* ---------- 4. Étiquette de section (trait doré) ---------- */
+.about-subtitle,
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: .8rem;
+    font-weight: 500;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    color: var(--texte);
+}
+
+.about-subtitle::after,
+.hero-eyebrow::after {
+    content: "";
+    width: 56px;
+    height: 3px;
+    background: var(--or);
+    border-radius: 2px;
+}
+
+/* ---------- 5. Hero (page d'accueil) ---------- */
+.hero {
+    padding: 7rem 0 6rem;
+}
+
+.hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+}
+
+/* mot mis en valeur : <span>élégance</span> */
+.hero h1 span,
+.text-or {
+    display: block;
+    font-style: italic;
+    font-weight: 800;
+    background: var(--degrade-or);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 34rem;
+    font-size: 1.08rem;
+    color: var(--texte);
+}
+
+/* Boutons dorés */
+.btn-gold,
+.btn-primary,
+button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .9rem 2.2rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--degrade-or);
+    color: var(--marine-900);
+    font-family: var(--police-texte);
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(242, 182, 60, .28);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-gold:hover,
+.btn-primary:hover,
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(242, 182, 60, .4);
+    color: var(--marine-900);
+    background: var(--degrade-or);
+}
+
+/* Bandeau de garanties sous le hero */
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    margin-top: 3rem;
+}
+
+.hero-features div {
+    padding-right: 2.5rem;
+    border-right: 1px solid var(--trait);
+    font-size: .85rem;
+    color: var(--texte-doux);
+}
+
+.hero-features div:last-child { border-right: 0; }
+.hero-features strong { display: block; color: var(--texte); font-weight: 600; }
+
+/* ---------- 6. Bannières de pages intérieures ---------- */
+.catalogue-banner,
+.page-banner,
+.about-banner,
+.contact-banner {
+    padding: 5rem 0 4rem;
+    border-bottom: 1px solid var(--trait);
+}
+
+.catalogue-banner p,
+.page-banner p {
+    margin-bottom: .5rem;
+    font-size: .8rem;
+    letter-spacing: .28em;
+    color: var(--or);
+}
+
+.catalogue-banner h1,
+.page-banner h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    margin-bottom: .75rem;
+}
+
+.catalogue-banner span,
+.page-banner span {
+    color: var(--texte-doux);
+    font-size: 1.05rem;
+}
+
+/* ---------- 7. Introductions ---------- */
+.catalogue-intro h2,
+section h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    margin-bottom: 1rem;
+}
+
+.catalogue-intro p { max-width: 40rem; margin-inline: auto; }
+
+/* ---------- 8. Catalogue / produits ---------- */
+.product-category { margin-bottom: 4rem; }
+
+.product-title {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+.product-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--or), transparent);
+}
+
+.product-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(10, 58, 140, .45), rgba(2, 26, 77, .75));
+    border: 1px solid rgba(242, 182, 60, .22);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--or);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+
+.product-image {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--marine-800);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+}
+
+.product-card:hover .product-image img { transform: scale(1.05); }
+
+.product-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.product-details h3 {
+    margin-bottom: .4rem;
+    font-size: 1.3rem;
+}
+
+.product-description { margin-bottom: .5rem; font-size: .95rem; }
+
+.product-size {
+    margin-bottom: 1rem;
+    font-size: .85rem;
+    color: var(--texte-doux);
+}
+
+.product-price {
+    margin: auto 0 0;
+    font-family: var(--police-titre);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--or);
+}
+
+.price-note {
+    margin-top: 1rem;
+    font-size: .85rem;
+    font-style: italic;
+    color: var(--texte-doux);
+}
+
+/* ---------- 9. Cartes génériques (collections, à propos) ---------- */
+.card,
+.collection-card,
+.about-card {
+    background: linear-gradient(160deg, rgba(10, 58, 140, .45), rgba(2, 26, 77, .75));
+    border: 1px solid rgba(242, 182, 60, .22);
+    border-radius: 16px;
+    color: var(--texte);
+    overflow: hidden;
+}
+
+/* ---------- 10. Formulaires (page contact) ---------- */
+label { color: var(--texte); font-weight: 500; margin-bottom: .35rem; }
+
+input,
+textarea,
+select,
+.form-control {
+    width: 100%;
+    padding: .85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    background: rgba(255, 255, 255, .06);
+    color: var(--texte);
+    font-family: var(--police-texte);
+}
+
+input::placeholder,
+textarea::placeholder { color: rgba(201, 214, 242, .7); }
+
+input:focus,
+textarea:focus,
+select:focus,
+.form-control:focus {
+    outline: none;
+    border-color: var(--or);
+    background: rgba(255, 255, 255, .1);
+    color: var(--texte);
+    box-shadow: 0 0 0 3px rgba(242, 182, 60, .22);
+}
+
+/* ---------- 11. Pied de page ---------- */
+footer {
+    margin-top: 4rem;
+    padding: 3rem 0 2rem;
+    background: rgba(1, 15, 51, .85);
+    border-top: 1px solid rgba(242, 182, 60, .35);
+}
+
+footer h3 {
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    letter-spacing: .08em;
+    background: var(--degrade-or);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+footer p { margin-bottom: .25rem; }
+
+.copyright {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--trait);
+    font-size: .85rem;
+}
+
+/* ---------- 12. Mobile ---------- */
+@media (max-width: 767.98px) {
+    .navbar > .container { justify-content: center; }
+    .navigation { margin-left: 0; width: 100%; }
+    .navbar-nav { justify-content: center; gap: .25rem 1.25rem; }
+    .hero { padding: 4rem 0 3rem; }
+    .hero-features div { border-right: 0; padding-right: 0; }
+    .product-image { aspect-ratio: 1 / 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
